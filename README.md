@@ -111,7 +111,7 @@ Static token ways log `query: true|false` and the user agent capped at 120 bytes
 
 ## Release
 
-A tag `v<version>` matching `package.json` publishes to npm with provenance (`.github/workflows/publish.yml`).
+A tag `v<version>` matching `package.json` publishes to npm with provenance (`.github/workflows/publish.yml`), via npm trusted publishing (OIDC, no token).
 
 ## License
 
