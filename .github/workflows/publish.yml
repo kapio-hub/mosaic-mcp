@@ -1,8 +1,8 @@
 name: publish
 # Publishes @kapio/mosaic-mcp to npm on a version tag, with provenance
-# (ticket 201, decision 4a). The publish token of the npm organisation `kapio`
-# is the repository secret NPM_TOKEN; the Docker builds of the servers never
-# need it, the package is public.
+# (ticket 201, decision 4a). npm trusted publishing: npm verifies this
+# workflow by OIDC (id-token: write), no stored token. The package is public,
+# the Docker builds of the servers never need a token.
 on:
   push:
     tags: ['v*']
@@ -23,5 +23,3 @@ jobs:
       - name: Tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
